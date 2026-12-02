@@ -16,23 +16,23 @@ using namespace vex;
 
 brain Brain;
 controller Controller(controllerType::primary);
-motor LB(PORT4, ratio6_1, true); //Left Back Motor
-motor LF(PORT7, ratio6_1, true); //Left Front Motor
-motor RB(PORT3, ratio6_1, false); //Right Back Motor
-motor RF(PORT5, ratio6_1, false); //Right Front Motor
-
-
-motor_group leftDrive(LF, LB);
-motor_group rightDrive(RF, RB);
+motor LB(PORT5, ratio6_1, true); //Left Back Motor
+motor LF(PORT1, ratio6_1, true); //Left Front Motor
+motor RB(PORT6, ratio6_1, false); //Right Back Motor
+motor RF(PORT2, ratio6_1, false); //Right Front Motor
+LM(PORT3,ratio6_1, true);
+RM(PORT4,ratio6_1 false);
+motor_group leftDrive(LF, LB, LM);
+motor_group rightDrive(RF, RB,RM);
 
 motor Lift1(PORT8, gearSetting::ratio18_1, true); //Lift motor
-motor Lift2(PORT2, gearSetting::ratio18_1, true); //Lift motor
+motor Lift2(PORT7, gearSetting::ratio18_1, true); //Lift motor
 
 digital_out DoubleActingPiston(Brain.ThreeWirePort.A);
 
-motor clawMotor(PORT20, ratio18_1, false); //Claw + flex wheel motor. Flip false->true if it closes/opens backwards
+motor clawMotor(PORT10, ratio18_1, false); //Claw + flex wheel motor. Flip false->true if it closes/opens backwards
 
-inertial InertialSensor(PORT1);
+inertial InertialSensor(PORT19);
 
 optical OpticalSensor(PORT21);
 
